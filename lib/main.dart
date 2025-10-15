@@ -19,6 +19,7 @@ import 'package:prueba_seminario1/pages/recuperar_contrasena2/recuperar_contrase
 import 'package:prueba_seminario1/pages/perfil/perfil.dart';
 import 'package:prueba_seminario1/pages/editar_perfil/editar_perfil.dart';
 import 'package:prueba_seminario1/pages/Insignias/insignias.dart';
+import 'package:prueba_seminario1/pages/chatbot/chatbot.dart';
 import 'package:get/get.dart';
 
 
@@ -54,6 +55,7 @@ class MyApp extends StatelessWidget {
           '/editar_perfil': (context) => EditarUsuarioPage(usuario: Get.find<SesionController>().getUsuario!),
           '/darinsignia': (context) => Ganasteinsignia(),
           '/ganastelogro': (context) => GanasteLogro(),
+          '/chatbot':(context)=> ChatBotPage(),
           /*'/insignias': (context) => InsigniasPage(),*/
         }
       );

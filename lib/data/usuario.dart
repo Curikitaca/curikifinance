@@ -7,6 +7,7 @@ class Usuario {
   int vidas;
   int experiencia;
   int nivelExperiencia;
+  int monedas;
   int idgenero; // Campo adicional que solicitaste
 
   Usuario({
@@ -19,6 +20,7 @@ class Usuario {
     required this.experiencia,
     required this.nivelExperiencia,
     required this.idgenero,
+    required this.monedas,
   });
 
   factory Usuario.fromJson(Map<String, dynamic> json) {
@@ -31,7 +33,7 @@ class Usuario {
       vidas: json["vidas"] ?? 3,
       experiencia: json["experiencia"] ?? 0,
       nivelExperiencia: json["nivel_experiencia"] ?? 1,
-  
+      monedas: json['monedas'] ?? 3,
       idgenero: json["id_genero"] ?? 0,
     );
   }
@@ -46,6 +48,7 @@ class Usuario {
       'vidas': vidas,
       'experiencia': experiencia,
       'nivel_experiencia': nivelExperiencia,
+      'monedas': monedas,
       'id_genero': idgenero,
     };
   }

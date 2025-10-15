@@ -72,6 +72,7 @@ class RegistrarController extends GetxController {
       idgenero: Genero == 'Masculino' ? 1 : 2,
       nivelExperiencia: 0,
       vidas: 3,
+      monedas:3,
     );
 
     final response = await usuarioservicio.crearCuenta(nuevoUsuario);

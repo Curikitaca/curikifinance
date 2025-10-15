@@ -1,1 +1,1 @@
-final String BASE_URL = 'http://192.168.233.208:4000';
+final String BASE_URL = 'https://156648e5-d46d-4ab5-aea9-c3981bc2533c-00-izy20g8m2bom.worf.replit.dev:8000';

@@ -8,18 +8,16 @@ import 'package:get/get.dart';
 
 class InicioNivel extends StatelessWidget {
 
-
   InicioNivelController control = Get.put(InicioNivelController());
   InicioNivel({super.key});
 
- 
-
   @override
   Widget build(BuildContext context) {
-  final nivelData = ModalRoute.of(context)!.settings.arguments as Nivel;
-  final SesionController sesion = Get.find<SesionController>();
-  final Usuario? user = sesion.getUsuario;
-   return  Scaffold(
+    final nivelData = ModalRoute.of(context)!.settings.arguments as Nivel;
+    final SesionController sesion = Get.find<SesionController>();
+    final Usuario? user = sesion.getUsuario;
+    
+    return Scaffold(
       backgroundColor: const Color(0xFFEED89B),
       body: Center(
         child: Container(
@@ -30,7 +28,7 @@ class InicioNivel extends StatelessWidget {
               Image.asset('assets/buo1.PNG', width: 150, height: 150),
               SizedBox(height: 20),
               SizedBox(
-                width: 300,
+                width: 200,
                 height: 150,
                 child: Center(
                   child: Text(
@@ -40,29 +38,64 @@ class InicioNivel extends StatelessWidget {
                   ),
                 ),
               ),
-              SizedBox(height: 200),
+              SizedBox(height: 100),
               boton(
                 data: "Empezar",
                 onPressed: () {
-                  control.irNivel(context,nivelData, user);
+                  control.irNivel(context, nivelData, user);
                 },
               ),
-              SizedBox(height: 20,),
+              SizedBox(height: 20),
+              // Barra de separación
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    height: 1,
+                    width: 140,
+                    color: Colors.black,
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                    child: Text(
+                      'o',
+                      style: TextStyle(fontWeight: FontWeight.bold, fontSize: 22),
+                    ),
+                  ),
+                  Container(
+                    height: 1,
+                    width: 140,
+                    color: Colors.black,
+                  ),
+                ],
+              ),
+              SizedBox(height: 20),
+              // Aquí agregamos la imagen circular encima de "Repasar"
               Center(
-              child: GestureDetector(
-                    onTap: () {
-                    control.irPrincipal(context);
-                    },
+                child: Column(
+                  children: [
+                    // Imagen circular (robot)
+                    CircleAvatar(
+                      radius: 30, // Tamaño de la imagen circular
+                      backgroundImage: AssetImage('assets/robot1.png'), // Ruta de la imagen
+                    ),
+                    SizedBox(height: 8),
+                    GestureDetector(
+                      onTap: () {
+                        control.irChatbot(context, nivelData);
+                      },
                       child: Text(
-                        'Ahora no',
+                        'Repasar',
                         style: TextStyle(
                           color: Colors.black,  
                           fontWeight: FontWeight.bold,
                           fontSize: 22
-                          ) 
-                      )
-                    )
-            )
+                        ) 
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ],
           ),
         ),

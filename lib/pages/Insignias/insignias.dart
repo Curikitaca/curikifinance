@@ -11,6 +11,7 @@ class InsigniasPage extends StatelessWidget {
 
   InsigniasPage({super.key});
 
+  // Función para construir el grid de medallas
   Widget buildGrid(List<Medalla> items, BuildContext context, String tipo) {
     double itemWidth = (MediaQuery.of(context).size.width - 64) / 3;
 
@@ -19,9 +20,7 @@ class InsigniasPage extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 20),
         child: Center(
           child: Text(
-            tipo == 'logros'
-                ? "🔒 Aún no has obtenido logros personales."
-                : "🔒 Aún no has obtenido medallas.",
+            "🔒 Aún no has obtenido medallas.",
             style: const TextStyle(fontSize: 14, fontStyle: FontStyle.italic),
             textAlign: TextAlign.center,
           ),
@@ -29,11 +28,11 @@ class InsigniasPage extends StatelessWidget {
       );
     }
 
-    return Wrap(
-      alignment: WrapAlignment.center,
-      spacing: 12,
-      runSpacing: 12,
-      children: items.map((m) {
+    return ListView.builder(
+      shrinkWrap: true,
+      itemCount: items.length,
+      itemBuilder: (context, index) {
+        final m = items[index];
         final esImagenDeRed = m.imagen.startsWith('http');
 
         return GestureDetector(
@@ -46,43 +45,49 @@ class InsigniasPage extends StatelessWidget {
             );
           },
           child: Container(
-            width: itemWidth,
-            padding: const EdgeInsets.all(8),
+            padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+            margin: const EdgeInsets.symmetric(vertical: 6),
             decoration: BoxDecoration(
               color: Colors.white.withOpacity(0.2),
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: Colors.black),
             ),
-            child: Column(
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.start,
               children: [
+                // Imagen de la medalla (cuadrada, sin ClipOval)
                 esImagenDeRed
                     ? Image.network(
                         m.imagen,
-                        width: 80,
+                        width: 60,
                         height: 80,
-                        fit: BoxFit.contain,
+                        fit: BoxFit.cover,
                         errorBuilder: (context, error, stackTrace) =>
                             const Icon(Icons.image_not_supported),
                       )
                     : Image.asset(
                         m.imagen.isNotEmpty ? m.imagen : 'assets/imagen.png',
-                        width: 60,
-                        height: 60,
-                        fit: BoxFit.contain,
+                        width: 80,
+                        height: 80,
+                        fit: BoxFit.cover,
                       ),
-                const SizedBox(height: 6),
-                Text(
-                  m.nombre,
-                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.center,
-                  maxLines: 2,
+                const SizedBox(width: 12), // Espacio entre la imagen y el nombre
+                // Nombre de la medalla
+                Expanded(
+                  child: Text(
+                    m.nombre,
+                    style: const TextStyle(
+                        fontWeight: FontWeight.bold, fontSize: 16),
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.start,
+                    maxLines: 1,
+                  ),
                 ),
               ],
             ),
           ),
         );
-      }).toList(),
+      },
     );
   }
 
@@ -112,14 +117,6 @@ class InsigniasPage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  "Logros Personales",
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
-                ),
-                const SizedBox(height: 10),
-                buildGrid(controller.logros, context, 'logros'),
-
-                const SizedBox(height: 20),
-                const Text(
                   "Medallas",
                   style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
                 ),
@@ -133,4 +130,3 @@ class InsigniasPage extends StatelessWidget {
     );
   }
 }
-
